@@ -15,7 +15,7 @@ jobs:
 
       - name: Extract project ZIP
         run: |
-          ZIP="HappyWork-Agency-COMPLETE-6.8.0-REPACK.zip"
+          ZIP="HappyWork-Agency-COMPLETE-6.8.0-REPACK(1).zip"
           test -f "$ZIP"
           mkdir -p /tmp/happywork
           unzip -o "$ZIP" -d /tmp/happywork
