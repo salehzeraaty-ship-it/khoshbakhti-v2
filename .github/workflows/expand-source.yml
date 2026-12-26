@@ -1,0 +1,30 @@
+name: Extract HappyWork Source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          ZIP="HappyWork-Agency-COMPLETE-6.8.0-REPACK.zip"
+          test -f "$ZIP"
+          mkdir -p /tmp/happywork
+          unzip -o "$ZIP" -d /tmp/happywork
+          cp -a /tmp/happywork/. .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract HappyWork 6.8.0 source" || echo "No changes"
+          git push
