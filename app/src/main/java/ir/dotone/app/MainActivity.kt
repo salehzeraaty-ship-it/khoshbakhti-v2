@@ -133,7 +133,7 @@ private fun KhoshbakhtiApp() {
                 Tab.ACCOUNTS -> AccountsScreen(padding)
                 Tab.INCOME_AI -> IncomeCommandCenterScreen(padding)
                 Tab.DEAL_HUNTER -> GlobalDealHunterScreen(padding)
-                Tab.HAPPYWORK -> HappyWorkAgencyScreen(padding)
+                Tab.HAPPYWORK -> ComingSoonScreen(padding)
                 Tab.SPECIALISTS -> AiSpecialistHubScreen(padding)
                 Tab.TRANSLATOR -> TranslatorScreen(padding)
                 Tab.WALLETS -> WalletAddressesScreen(padding)
@@ -995,7 +995,21 @@ private fun SettingsScreen(
         }
     }
 }
-
+@Composable
+private fun ComingSoonScreen(padding: PaddingValues) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(padding),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "بنگاه هوشمند خوشبختی",
+            style = MaterialTheme.typography.titleLarge
+        )
+        Text(text = "این بخش به‌زودی فعال می‌شود")
+    }
+}
 @Composable
 private fun SettingSwitch(title: String, checked: Boolean, onChecked: (Boolean) -> Unit) {
     Card { Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
