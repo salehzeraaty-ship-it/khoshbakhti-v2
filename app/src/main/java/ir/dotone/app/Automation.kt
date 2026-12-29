@@ -143,7 +143,7 @@ class CoinExDepositWorker(context: Context, params: WorkerParameters) : Coroutin
                     IncomeNotificationType.COINEX_DEPOSIT
                 )
             }
-            prefs.edit().putStringSet("known_deposit_ids", (known + currentIds).takeLast(500).toSet())
+            prefs.edit().putStringSet("known_deposit_ids", (known + currentIds).toList().takeLast(500).toSet())
                 .putLong("last_success_at", System.currentTimeMillis()).apply()
             Result.success()
         } catch (e: Exception) {
